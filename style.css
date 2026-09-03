@@ -1,0 +1,246 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+    background: #0b0d17;
+    font-family: 'Inter', 'Segoe UI', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    direction: rtl;
+    overflow: hidden;
+    position: relative;
+}
+
+/* بکگراند متحرک */
+.glow {
+    position: fixed;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    z-index: 0;
+    pointer-events: none;
+    background: radial-gradient(circle at 30% 40%, rgba(40, 100, 255, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 70% 80%, rgba(20, 60, 200, 0.12) 0%, transparent 40%),
+                radial-gradient(circle at 50% 50%, rgba(80, 160, 255, 0.08) 0%, transparent 70%);
+    animation: float1 12s ease-in-out infinite alternate;
+    filter: blur(40px);
+}
+@keyframes float1 {
+    0% { transform: translate(0, 0) scale(1); opacity: 0.6; }
+    100% { transform: translate(8%, -6%) scale(1.2); opacity: 1; }
+}
+.glow::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at 80% 20%, rgba(60, 120, 255, 0.10) 0%, transparent 40%),
+                radial-gradient(circle at 20% 80%, rgba(30, 70, 200, 0.08) 0%, transparent 50%);
+    animation: float2 15s ease-in-out infinite alternate;
+    filter: blur(60px);
+}
+@keyframes float2 {
+    0% { transform: translate(0, 0) scale(1); opacity: 0.4; }
+    100% { transform: translate(-5%, 7%) scale(1.3); opacity: 0.9; }
+}
+
+/* باکس اصلی */
+.box {
+    position: relative;
+    z-index: 1;
+    background: rgba(18, 24, 38, 0.75);
+    backdrop-filter: blur(16px) saturate(1.4);
+    -webkit-backdrop-filter: blur(16px) saturate(1.4);
+    padding: 44px 48px 38px;
+    border-radius: 48px;
+    max-width: 720px;
+    width: 100%;
+    border: 1px solid rgba(100, 160, 255, 0.15);
+    box-shadow: 0 30px 80px rgba(0, 40, 120, 0.35),
+                0 0 0 1px rgba(80, 160, 255, 0.06) inset;
+    transition: box-shadow 0.4s;
+}
+.box:hover {
+    box-shadow: 0 40px 100px rgba(0, 60, 180, 0.45),
+                0 0 0 1px rgba(80, 180, 255, 0.12) inset;
+}
+
+/* تیتر */
+h1 {
+    text-align: center;
+    color: #b0ccff;
+    font-weight: 700;
+    font-size: 28px;
+    letter-spacing: 1px;
+    margin-bottom: 4px;
+}
+.desc {
+    text-align: center;
+    color: #8a9fc0;
+    font-weight: 500;
+    font-size: 15px;
+    margin: 10px 0 22px;
+}
+
+/* ورودی و دکمه */
+.row {
+    display: flex;
+    gap: 12px;
+    margin: 18px 0 20px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+input {
+    flex: 1;
+    padding: 16px 22px;
+    border-radius: 60px;
+    border: 1.5px solid rgba(80, 140, 255, 0.2);
+    background: rgba(8, 12, 22, 0.6);
+    backdrop-filter: blur(4px);
+    color: #eaf0ff;
+    font-size: 18px;
+    font-weight: 500;
+    direction: ltr;
+    text-align: center;
+    letter-spacing: 1.5px;
+    transition: 0.3s;
+    min-width: 200px;
+    outline: none;
+}
+input:focus {
+    border-color: rgba(100, 180, 255, 0.6);
+    background: rgba(10, 16, 30, 0.7);
+    box-shadow: 0 0 30px rgba(60, 140, 255, 0.15);
+}
+input::placeholder {
+    color: #5a6e92;
+    font-weight: 400;
+    letter-spacing: 0.5px;
+}
+
+button {
+    padding: 16px 34px;
+    background: transparent;
+    border: 1.5px solid rgba(100, 170, 255, 0.35);
+    border-radius: 60px;
+    font-weight: 700;
+    font-size: 17px;
+    color: #b0ccff;
+    cursor: pointer;
+    transition: 0.25s;
+    letter-spacing: 0.8px;
+    backdrop-filter: blur(4px);
+    background: rgba(20, 40, 80, 0.15);
+}
+button:hover {
+    border-color: rgba(140, 200, 255, 0.7);
+    background: rgba(60, 140, 255, 0.08);
+    box-shadow: 0 0 30px rgba(60, 140, 255, 0.10);
+    transform: scale(1.02);
+}
+button:active {
+    transform: scale(0.97);
+}
+
+/* نتیجه */
+.result {
+    background: rgba(6, 10, 20, 0.5);
+    backdrop-filter: blur(8px);
+    padding: 28px 30px;
+    border-radius: 28px;
+    margin-top: 28px;
+    border-right: 4px solid rgba(100, 180, 255, 0.3);
+    border-left: 1px solid rgba(100, 180, 255, 0.05);
+    border-bottom: 1px solid rgba(100, 180, 255, 0.05);
+    min-height: 120px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    box-shadow: inset 0 0 40px rgba(0, 20, 60, 0.2);
+    transition: 0.3s;
+}
+.result:hover {
+    border-right-color: rgba(140, 200, 255, 0.5);
+}
+
+.pass-label {
+    color: #8a9fc0;
+    font-size: 14px;
+    font-weight: 500;
+    opacity: 0.8;
+    direction: ltr;
+    text-align: center;
+    margin-bottom: 12px;
+    letter-spacing: 0.5px;
+}
+.pass-label strong {
+    color: #c0d8ff;
+    font-weight: 700;
+}
+
+.msg {
+    font-size: 22px;
+    font-weight: 700;
+    color: #f0f6ff;
+    text-align: center;
+    line-height: 1.7;
+}
+.msg .hl {
+    color: #7bb3ff;
+    font-weight: 800;
+    background: rgba(60, 140, 255, 0.10);
+    padding: 0 10px;
+    border-radius: 30px;
+    display: inline-block;
+}
+
+/* نوار پیشرفت */
+.meter {
+    width: 100%;
+    height: 6px;
+    background: rgba(40, 60, 100, 0.3);
+    border-radius: 10px;
+    margin-top: 22px;
+    overflow: hidden;
+    box-shadow: inset 0 1px 3px rgba(0,0,0,0.3);
+}
+.meter .fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #4a8aff, #8ab4f8, #b0d0ff);
+    border-radius: 10px;
+    transition: width 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    box-shadow: 0 0 16px rgba(70, 150, 255, 0.4);
+}
+.labels {
+    display: flex;
+    justify-content: space-between;
+    color: #4a5e82;
+    font-size: 12px;
+    font-weight: 500;
+    margin-top: 6px;
+    padding: 0 2px;
+}
+
+.footer {
+    text-align: center;
+    color: #4a5e82;
+    font-size: 13px;
+    font-weight: 400;
+    margin-top: 22px;
+    letter-spacing: 0.3px;
+    opacity: 0.7;
+}
+
+/* ریسپانسیو */
+@media (max-width: 600px) {
+    .box { padding: 28px 18px; border-radius: 32px; }
+    h1 { font-size: 22px; }
+    .msg { font-size: 18px; }
+    input { font-size: 16px; padding: 14px 16px; }
+    button { padding: 14px 24px; font-size: 15px; }
+}
